@@ -1,0 +1,10 @@
+# Versi yang dipakai saat notebook dijalankan dan diverifikasi
+pandas>=3.0
+numpy>=2.5
+matplotlib>=3.11
+seaborn>=0.13
+scipy>=1.18
+scikit-learn>=1.9
+jupyter
+nbconvert>=7.17
+ipykernel>=7.4

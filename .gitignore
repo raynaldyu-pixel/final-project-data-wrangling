@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Kredensial Kaggle
+kaggle.json
+
+# Paket unggahan Kaggle (dibuat ulang oleh notebooks/05_kaggle_publication.ipynb)
+data/kaggle_package/
+
+# Notebook 04 dan 05 tetap ada di folder lokal tetapi belum dimasukkan ke GitHub.
+# Hapus dua baris ini bila nanti ingin ikut di-commit.
+notebooks/04_validation_eda.ipynb
+notebooks/05_kaggle_publication.ipynb

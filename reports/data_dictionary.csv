@@ -1,0 +1,43 @@
+Tabel,Variabel,Tipe pandas,Jenis variabel,Deskripsi,Nilai yang diharapkan,Teramati,Kosong
+standings,team,str,Identifier (nominal),Kota/wilayah asal tim,32 nilai; tidak unik tanpa team_name (Los Angeles),32 nilai unik,0
+standings,team_name,str,Identifier (nominal),Nama julukan tim,32 nilai,32 nilai unik,0
+standings,year,int64,"Identifier (waktu, diskret)",Musim kompetisi,2000–2019,"2,000 – 2,019",0
+standings,wins,int64,Numerik diskret,Jumlah kemenangan musim reguler,Bilangan bulat 0–16,0 – 16,0
+standings,loss,int64,Numerik diskret,Jumlah kekalahan musim reguler,Bilangan bulat 0–16; wins + loss = 16 (15 bila ada seri),0 – 16,0
+standings,points_for,int64,Numerik diskret,Total poin yang dicetak,Positif; kisaran wajar sekitar 150–600,161 – 606,0
+standings,points_against,int64,Numerik diskret,Total poin yang kebobolan,Positif; kisaran wajar sekitar 150–600,165 – 517,0
+standings,points_differential,int64,Numerik diskret,points_for − points_against,Sama dengan points_for − points_against,-261 – 315,0
+standings,margin_of_victory,float64,Numerik kontinu,Rata-rata selisih poin per laga,points_differential / 16,-16.3 – 19.7,0
+standings,strength_of_schedule,float64,Numerik kontinu,Rata-rata kekuatan lawan (poin per laga relatif terhadap rata-rata liga),Sekitar 0; kisaran wajar −5 s.d. 5,-4.6 – 4.3,0
+standings,simple_rating,float64,Numerik kontinu,Simple Rating System: margin_of_victory + strength_of_schedule; kekuatan tim dalam poin per laga (makin besar makin kuat),Sekitar 0; kisaran wajar −20 s.d. 20,-17.4 – 20.1,0
+standings,offensive_ranking,float64,Numerik kontinu,"Rating ofensif (poin per laga di atas rata-rata liga). Berupa rating, bukan peringkat; makin besar makin baik",simple_rating ≈ offensive_ranking + defensive_ranking,-11.7 – 15.9,0
+standings,defensive_ranking,float64,Numerik kontinu,"Rating defensif (poin per laga yang dihemat dari rata-rata liga). Berupa rating, bukan peringkat; makin besar makin baik",simple_rating ≈ offensive_ranking + defensive_ranking,-9.8 – 9.8,0
+standings,playoffs,str,Kategorikal (biner),Status lolos playoff pada musim tersebut,Playoffs / No Playoffs,2 nilai unik,0
+standings,sb_winner,str,Kategorikal (biner),Juara Super Bowl pada musim tersebut,Won Superbowl / No Superbowl; tepat 1 tim per musim,2 nilai unik,0
+attendance,team,str,Identifier (nominal),Kota/wilayah asal tim,32 nilai,32 nilai unik,0
+attendance,team_name,str,Identifier (nominal),Nama julukan tim,32 nilai,32 nilai unik,0
+attendance,year,int64,"Identifier (waktu, diskret)",Musim kompetisi,2000–2019,"2,000 – 2,019",0
+attendance,total,int64,Numerik diskret (level musim),Total kehadiran sepanjang musim; berulang di tiap baris mingguan,total = home + away,"760,644 – 1,322,087",0
+attendance,home,int64,Numerik diskret (level musim),Total kehadiran di 8 laga kandang; berulang di tiap baris mingguan,Sama dengan jumlah weekly_attendance laga kandang,"202,687 – 741,775",0
+attendance,away,int64,Numerik diskret (level musim),Total kehadiran di 8 laga lawan; berulang di tiap baris mingguan,Sama dengan jumlah weekly_attendance laga lawan,"450,295 – 601,655",0
+attendance,week,int64,Identifier (diskret),Minggu musim reguler,1–17,1 – 17,0
+attendance,weekly_attendance,float64,Numerik diskret,Jumlah penonton di stadion pada laga minggu tersebut,"Positif, kisaran wajar 20.000–110.000; kosong hanya pada minggu bye","23,127 – 105,121",638
+games,year,int64,"Identifier (waktu, diskret)",Musim kompetisi,2000–2019,"2,000 – 2,019",0
+games,week,str,Identifier (teks),Minggu pertandingan,"'1'–'17' (reguler); 'WildCard', 'Division', 'ConfChamp', 'SuperBowl' (playoff)",21 nilai unik,0
+games,home_team,str,Kategorikal (nominal),Nama lengkap tim kandang (kota + julukan),34 nilai (relokasi menambah 2 nama),34 nilai unik,0
+games,away_team,str,Kategorikal (nominal),Nama lengkap tim lawan (kota + julukan),34 nilai,34 nilai unik,0
+games,winner,str,Kategorikal (nominal),Nama lengkap tim pemenang,Salah satu dari home_team atau away_team,34 nilai unik,0
+games,tie,str,Kategorikal (nominal),Terisi nama tim hanya bila laga berakhir seri; selain itu kosong,Kosong kecuali laga seri; pts_win = pts_loss,7 nilai unik,5314
+games,day,str,Kategorikal (ordinal),Hari pertandingan,"Sun, Mon, Tue, Wed, Thu, Fri, Sat; mayoritas Sun",7 nilai unik,0
+games,date,str,Teks (tanggal tanpa tahun),"Tanggal pertandingan, format ""Bulan Hari""; tahun ada pada kolom year",September–Februari,154 nilai unik,0
+games,time,str,Teks (waktu),"Jam kick-off format 12 jam, mis. 1:00PM",Format H:MMAM/PM,187 nilai unik,0
+games,pts_win,int64,Numerik diskret,Poin tim pemenang,≥ pts_loss; positif,3 – 62,0
+games,pts_loss,int64,Numerik diskret,Poin tim yang kalah,≥ 0; < pts_win kecuali seri,0 – 51,0
+games,yds_win,int64,Numerik diskret,Total yard tim pemenang,Positif,47 – 653,0
+games,turnovers_win,int64,Numerik diskret,Jumlah turnover tim pemenang,≥ 0,0 – 7,0
+games,yds_loss,int64,Numerik diskret,Total yard tim yang kalah,Positif,26 – 613,0
+games,turnovers_loss,int64,Numerik diskret,Jumlah turnover tim yang kalah,≥ 0,0 – 8,0
+games,home_team_name,str,Identifier (nominal),Nama julukan tim kandang,32 nilai,32 nilai unik,0
+games,home_team_city,str,Kategorikal (nominal),Kota tim kandang,32 nilai,32 nilai unik,0
+games,away_team_name,str,Identifier (nominal),Nama julukan tim lawan,32 nilai,32 nilai unik,0
+games,away_team_city,str,Kategorikal (nominal),Kota tim lawan,32 nilai,32 nilai unik,0

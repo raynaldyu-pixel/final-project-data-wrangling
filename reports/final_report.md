@@ -1,0 +1,46 @@
+# Laporan Akhir: NFL Data Wrangling
+
+Data: `attendance` (10.846 baris), `games` (5.324), `standings` (638), musim 2000-2019. Semua angka di bawah berasal dari keluaran notebook 02-04.
+
+## 1. Pemahaman data (Task A, notebook 01)
+- Unit observasi: `attendance` = tim-minggu, `games` = laga, `standings` = tim-musim.
+- Kunci: `team` berisi kota dan ambigu (Los Angeles dipakai Rams dan Chargers), sehingga penggabungan memakai `team_name`.
+- Kamus data tersimpan di `data_dictionary.csv`; diagram alur kerja di `figures/workflow_diagram.png`.
+
+## 2. Penilaian kualitas (Task B, notebook 02)
+Terdapat 12 catatan pada `quality_issue_log.csv`:
+- **Struktural, bukan error:** 638 baris `weekly_attendance` kosong adalah minggu *bye*; kolom `tie` kosong pada 5.314 laga karena hanya terisi untuk laga seri; 220 laga playoff tidak punya nomor minggu.
+- **Tidak ada isu:** `standings` tanpa nilai kosong; 0 duplikat pada kunci ketiga tabel.
+- **Perlu perbaikan di Task C:** `week` di `games` bertipe campuran (angka dan teks playoff); `date` dan `time` berupa teks; `weekly_attendance` bertipe float padahal bulat; kunci `team` vs `team_name`.
+- **Outlier valid:** 268 baris kehadiran dan 205 catatan skor/yard/rating ekstrem terdeteksi IQR, tetapi valid secara domain, sehingga ditandai dan tidak dihapus.
+
+## 3. Pembersihan dan transformasi (Task C, notebook 03)
+- **Missing data:** eksperimen missingness terkendali membandingkan empat metode imputasi, tetapi pada data nyata 638 baris *bye* dibuang karena bukan nilai yang hilang (tidak ada laga). Imputasi hanya menjadi cadangan.
+- **Standardisasi:** `week` reguler menjadi integer dan playoff masuk kolom `round`; `tie` menjadi `is_tie`; `date` memakai tahun kalender nyata (laga Januari/Februari dihitung ke tahun berikutnya); `playoffs` dan `sb_winner` menjadi boolean.
+- **Fitur baru:** `home_margin`, `home_win`, `game_id`, `kickoff_slot`, `win_pct`, z-score dan peringkat ofensif/defensif, rasio kehadiran `att_rel`, serta penanda `flag_lokasi_non_standar` dan `flag_att_ekstrem`.
+- **Integrasi:** `NFL_dataset` (5.104 laga reguler × 29 kolom) dan `NFL_team_season` (638 tim-musim × 27 kolom).
+
+## 4. Perbandingan kualitas sebelum vs sesudah (notebook 04, `quality_comparison.csv`)
+
+| Tabel | Baris | Sel kosong | Kelengkapan |
+|---|---|---|---|
+| attendance | 10.846 → 10.208 | 638 → 0 | 99,26% → 100% |
+| games | 5.324 → 5.324 | 5.314 → 230 | 94,75% → 99,78% |
+| standings | 638 → 638 | 0 → 0 | 100% → 100% |
+
+Sisa 230 sel kosong di `games` disengaja: `week` pada 220 laga playoff dan `winner` pada 10 laga seri.
+
+## 5. Validasi
+18 dari 18 pemeriksaan integritas lolos (keunikan kunci, kardinalitas hasil gabung, tidak ada kehilangan pasangan saat join, konsistensi `home_margin`/`home_win`, rentang domain). Fungsi di `src/` menghasilkan data yang identik dengan `data/processed/`.
+
+## 6. Temuan awal untuk pertanyaan analitis
+Angka berikut adalah korelasi dan uji sensitivitas dari notebook 03 (C5) dan notebook 04. Hasil ini bersifat asosiasi, bukan bukti sebab-akibat.
+
+- **Q1:** korelasi dengan `wins` pada 638 tim-musim: ofensif r = 0,73 (Spearman 0,73), defensif r = 0,64 (Spearman 0,65). Pada musim 2002 ke atas: 0,74 dan 0,64. Ofensif lebih kuat di semua skenario yang diuji.
+- **Q2:** tim kandang menang 56,87% laga non-seri (rata-rata margin +2,36 poin). Uji chi-square pada C5 menguji apakah peluang menang kandang bergantung pada slot jam kickoff: p = 0,56 (semua laga) dan p = 0,88 (tanpa lokasi non-standar), jadi tidak ada ketergantungan yang terdeteksi dan hasilnya tidak berubah saat laga non-standar dikeluarkan. Uji ini tidak menguji keunggulan kandang terhadap 50%.
+- **Q3:** hubungan keberhasilan dengan kehadiran lemah: r (wins vs kehadiran) 0,15 pada baseline, 0,09 tanpa ekstrem, 0,15 dengan winsorize, 0,14 pada level per laga. Arah positif, ukuran kecil.
+
+## 7. Keterbatasan
+- `home_win` kosong pada 10 laga seri; analisis Q2 memakai laga non-seri.
+- `NFL_team_season` hanya memuat kehadiran kandang; `att_mean` bergantung pada jumlah laga kandang tim di musim itu.
+- Tabel `games` tidak memuat statistik per laga selain skor, sehingga Q1 dijawab pada level tim-musim.
