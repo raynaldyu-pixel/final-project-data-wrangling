@@ -46,20 +46,14 @@ jupyter nbconvert --to notebook --execute --inplace 01_data_understanding.ipynb
 
 Tiap notebook membaca dari `data/` dan menulis ke `data/`, `reports/`, atau `figures/` lewat path relatif ke akar proyek, sehingga bisa dijalankan dari `notebooks/` maupun dari akar. Notebook 01-03 berdiri sendiri (memuat data mentah sendiri); 04 membutuhkan keluaran 03.
 
-## Menjalankan di Kaggle (dengan push hasil ke GitHub)
+## Menjalankan di Kaggle
 
-Repo: https://github.com/raynaldyu-pixel/final-project-data-wrangling
+Repo: https://github.com/raynaldyu-pixel/final-project-data-wrangling (publik)
 
-1. Buat *fine-grained personal access token* GitHub untuk repo ini (izin **Contents: Read and write**).
-2. Di notebook Kaggle: **Add-ons > Secrets**, tambah secret `GITHUB_TOKEN` berisi token itu, lalu aktifkan (*attach*) ke notebook.
-3. **Settings > Internet: ON**.
-4. Sel konfigurasi di tiap notebook sudah terisi (`REPO_URL`, `REPO_DIR`). Saat dijalankan, repo di-clone ke `/kaggle/working/final-project-data-wrangling`.
-5. **Run All**. Sel terakhir notebook 01-03 meng-commit dan push `data/`, `reports/`, `figures/` ke branch `main`. Tanpa secret, sel itu dilewati.
-
-Catatan:
-- Notebook 04 dan 05 sengaja tidak di-commit (`.gitignore`). File lokalnya tetap ada.
-- Token tidak boleh ditulis di notebook atau di-commit.
-- Berkas `.ipynb` hasil run di Kaggle tidak ikut ter-push; unduh dari Kaggle lalu commit manual bila perlu.
+1. **Settings > Internet: ON** pada notebook Kaggle.
+2. Sel konfigurasi di tiap notebook sudah terisi (`REPO_URL`, `REPO_DIR`). Saat dijalankan, repo di-clone dari GitHub ke `/kaggle/working/final-project-data-wrangling` dan data dibaca dari `data/raw`. Clone repo publik tidak membutuhkan token.
+3. **Run All**. Keluaran (CSV, gambar) tersimpan di folder kerja Kaggle, tidak dikirim ke GitHub.
+4. Simpan notebook ke GitHub lewat **File > Link to GitHub** (commit otomatis tiap Save Version).
 
 ## Catatan
 
