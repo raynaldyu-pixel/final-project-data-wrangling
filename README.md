@@ -6,7 +6,7 @@ Data wrangling tiga tabel NFL musim 2000-2019 (`attendance`, `games`, `standings
 2. **Q2**: Adakah keunggulan bermain di kandang (*home-field advantage*)?
 3. **Q3**: Apakah keberhasilan tim berhubungan dengan jumlah penonton?
 
-Status: Task A, B, dan C (notebook 01-03) selesai. Validasi dan EDA belum termasuk dalam repo ini.
+Status: Task A, B, dan C (notebook 01-03) selesai.
 
 ## Struktur
 
@@ -39,29 +39,13 @@ final-project-data-wrangling/
 |---|---|---|
 | A | Data profiling notebook, data dictionary, tiga pertanyaan analitis, workflow diagram | `notebooks/01_...`, `reports/data_dictionary.csv`, `figures/workflow_diagram.png` |
 | B | Quality assessment notebook, issue log, visualisasi pendukung, ringkasan kualitas | `notebooks/02_...`, `reports/quality_issue_log.csv`, `figures/b*.png` |
-| C | Kode preprocessing, dataset terproses, perbandingan metode missing-data, sensitivity analysis, keputusan metodologis | `src/`, `data/processed/`, `notebooks/03_...`, `figures/c*.png`, `reports/final_report.md` |
+| C | Dataset bersih (interim), dataset terproses, perbandingan metode missing-data, sensitivity analysis, keputusan metodologis | `data/interim/`, `data/processed/`, `notebooks/03_...`, `figures/c*.png`, `reports/final_report.md` |
 
-## Cara menjalankan
-
-```bash
-pip install -r requirements.txt
-cd notebooks
-# jalankan berurutan: 01 -> 02 -> 03
-jupyter nbconvert --to notebook --execute --inplace 01_data_understanding.ipynb
-```
-
-Tiap notebook membaca dari `data/` dan menulis ke `data/`, `reports/`, atau `figures/` lewat path relatif ke akar proyek. Notebook 01-03 berdiri sendiri (memuat data mentah sendiri).
-
-## Menjalankan di Kaggle
+## Cara menjalankan di Kaggle
 
 Repo: https://github.com/raynaldyu-pixel/final-project-data-wrangling (publik)
 
-1. **Settings > Internet: ON** pada notebook Kaggle.
+1. **Pastikan Setting Internet sudah On** (menu **Settings**; kalau tertulis "Turn off internet", berarti sudah On).
 2. Sel konfigurasi di tiap notebook sudah terisi (`REPO_URL`, `REPO_DIR`). Saat dijalankan, repo di-clone dari GitHub ke `/kaggle/working/final-project-data-wrangling` dan data dibaca dari `data/raw`. Clone repo publik tidak membutuhkan token.
-3. **Run All**. Keluaran (CSV, gambar) tersimpan di folder kerja Kaggle, tidak dikirim ke GitHub.
+3. Klik **Run All**. Keluaran (CSV, gambar) tersimpan di folder kerja Kaggle, tidak dikirim ke GitHub.
 4. Simpan notebook ke GitHub lewat **File > Link to GitHub** (commit otomatis tiap Save Version).
-
-## Catatan
-
-- Fungsi di `src/` disalin dari notebook 03. Bila fungsi di notebook 03 diubah, salin ulang ke `src/`.
-- `reports/final_report.md` ditulis dari hasil yang tercetak di notebook, jadi angkanya perlu dicek ulang bila data atau metode berubah.
