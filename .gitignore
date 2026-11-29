@@ -15,10 +15,10 @@ venv/
 # Kredensial Kaggle
 kaggle.json
 
-# Paket unggahan Kaggle (dibuat ulang oleh notebooks/05_kaggle_publication.ipynb)
+# Paket unggahan Kaggle (berkas lokal, tidak di-commit)
 data/kaggle_package/
 
-# Notebook 04 dan 05 tetap ada di folder lokal tetapi belum dimasukkan ke GitHub.
+# Notebook lanjutan (di luar cakupan repo saat ini): tetap boleh ada di lokal, tidak di-commit.
 # Hapus dua baris ini bila nanti ingin ikut di-commit.
 notebooks/04_validation_eda.ipynb
 notebooks/05_kaggle_publication.ipynb

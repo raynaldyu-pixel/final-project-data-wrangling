@@ -6,6 +6,8 @@ Data wrangling tiga tabel NFL musim 2000-2019 (`attendance`, `games`, `standings
 2. **Q2**: Adakah keunggulan bermain di kandang (*home-field advantage*)?
 3. **Q3**: Apakah keberhasilan tim berhubungan dengan jumlah penonton?
 
+Status: Task A, B, dan C (notebook 01-03) selesai. Validasi dan EDA belum termasuk dalam repo ini.
+
 ## Struktur
 
 ```
@@ -17,17 +19,13 @@ final-project-data-wrangling/
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb       # Task A
 │   ├── 02_quality_assessment.ipynb       # Task B
-│   ├── 03_cleaning_transformation.ipynb  # Task C
-│   ├── 04_validation_eda.ipynb           # validasi, sebelum vs sesudah, EDA singkat
-│   └── 05_kaggle_publication.ipynb       # menyiapkan paket dataset Kaggle
+│   └── 03_cleaning_transformation.ipynb  # Task C
 ├── src/
 │   ├── cleaning.py          # fungsi bersihkan_* (C2)
-│   ├── transformation.py    # fitur dan integrasi (C3, C4)
-│   └── validation.py        # indikator kualitas dan pemeriksaan integritas
+│   └── transformation.py    # fitur dan integrasi (C3, C4)
 ├── reports/
 │   ├── data_dictionary.csv
 │   ├── quality_issue_log.csv
-│   ├── quality_comparison.csv
 │   └── final_report.md
 ├── figures/
 ├── requirements.txt
@@ -35,16 +33,24 @@ final-project-data-wrangling/
 └── .gitignore
 ```
 
+## Output wajib
+
+| Task | Output | Lokasi |
+|---|---|---|
+| A | Data profiling notebook, data dictionary, tiga pertanyaan analitis, workflow diagram | `notebooks/01_...`, `reports/data_dictionary.csv`, `figures/workflow_diagram.png` |
+| B | Quality assessment notebook, issue log, visualisasi pendukung, ringkasan kualitas | `notebooks/02_...`, `reports/quality_issue_log.csv`, `figures/b*.png` |
+| C | Kode preprocessing, dataset terproses, perbandingan metode missing-data, sensitivity analysis, keputusan metodologis | `src/`, `data/processed/`, `notebooks/03_...`, `figures/c*.png`, `reports/final_report.md` |
+
 ## Cara menjalankan
 
 ```bash
 pip install -r requirements.txt
 cd notebooks
-# jalankan berurutan: 01 -> 02 -> 03 -> 04 -> 05
+# jalankan berurutan: 01 -> 02 -> 03
 jupyter nbconvert --to notebook --execute --inplace 01_data_understanding.ipynb
 ```
 
-Tiap notebook membaca dari `data/` dan menulis ke `data/`, `reports/`, atau `figures/` lewat path relatif ke akar proyek, sehingga bisa dijalankan dari `notebooks/` maupun dari akar. Notebook 01-03 berdiri sendiri (memuat data mentah sendiri); 04 membutuhkan keluaran 03.
+Tiap notebook membaca dari `data/` dan menulis ke `data/`, `reports/`, atau `figures/` lewat path relatif ke akar proyek. Notebook 01-03 berdiri sendiri (memuat data mentah sendiri).
 
 ## Menjalankan di Kaggle
 
@@ -57,6 +63,5 @@ Repo: https://github.com/raynaldyu-pixel/final-project-data-wrangling (publik)
 
 ## Catatan
 
-- Fungsi di `src/` disalin dari notebook 03. Notebook 04 (V3) membuktikan keduanya menghasilkan data identik dengan `data/processed/`. Bila fungsi di notebook 03 diubah, salin ulang ke `src/` lalu jalankan 04.
-- `data/kaggle_package/` dibuat oleh notebook 05 dan tidak di-commit. Isi `KAGGLE_USERNAME` dan periksa lisensi sebelum mengunggah.
+- Fungsi di `src/` disalin dari notebook 03. Bila fungsi di notebook 03 diubah, salin ulang ke `src/`.
 - `reports/final_report.md` ditulis dari hasil yang tercetak di notebook, jadi angkanya perlu dicek ulang bila data atau metode berubah.
