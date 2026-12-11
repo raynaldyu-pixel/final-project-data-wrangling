@@ -1,0 +1,13 @@
+konteks,kelompok,n_laga,home_win_pct,mean_home_margin,mean_rating_diff,mean_adjusted_margin
+kickoff_slot,Malam,872,56.19,2.49,-0.26,2.75
+kickoff_slot,Pagi,13,38.46,-1.46,-4.87,3.41
+kickoff_slot,Siang,2849,57.14,2.25,0.13,2.12
+kickoff_slot,Sore,1360,56.91,2.55,-0.05,2.6
+day_group,Lainnya,5,0.0,-11.0,-1.5,-9.5
+day_group,Mon,339,55.75,2.18,-0.57,2.74
+day_group,Sat,98,48.98,0.97,-1.79,2.76
+day_group,Sun,4438,57.12,2.41,0.1,2.31
+day_group,Thu,214,58.41,2.6,-0.22,2.82
+kekuatan_relatif,Tamu Lebih Kuat (<-3),1894,29.99,-6.71,-8.97,2.26
+kekuatan_relatif,Seimbang (-3 s/d 3),1304,58.44,2.35,0.05,2.3
+kekuatan_relatif,Kandang Lebih Kuat (>3),1896,82.65,11.44,8.93,2.5

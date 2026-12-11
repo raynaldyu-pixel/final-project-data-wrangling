@@ -1,0 +1,4 @@
+indikator_keberhasilan,r_pearson,p_value,spearman_rho
+Kemenangan (wins),0.151,0.0001,0.144
+Simple rating,0.167,0.0,0.157
+Lolos playoff (0/1),0.111,0.0051,0.102

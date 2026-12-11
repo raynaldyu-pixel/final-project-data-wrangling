@@ -1,0 +1,23 @@
+kategori,pemeriksaan,lolos,detail,status
+Kolom wajib tersedia,Kolom wajib NFL_dataset lengkap tersedia,True,29 kolom,PASS
+Kolom wajib tersedia,Kolom wajib NFL_team_season lengkap tersedia,True,27 kolom,PASS
+Tipe data sesuai skema,Tipe data NFL_dataset sesuai (numerik & boolean),True,int/float/bool valid,PASS
+Tipe data sesuai skema,Tipe data NFL_team_season sesuai (numerik & boolean),True,int/float/bool valid,PASS
+Identifier unik,"Kunci attendance_c (year, team_name, week) unik",True,,PASS
+Identifier unik,"Kunci laga reguler (year, week, home_team_name) unik",True,,PASS
+Identifier unik,"Kunci standings_c (year, team_name) unik",True,,PASS
+Identifier unik,game_id pada NFL_dataset unik,True,,PASS
+Identifier unik,"Kunci NFL_team_season (team_name, year) unik",True,,PASS
+Kelengkapan variabel kunci,weekly_attendance tanpa NaN pada attendance_c,True,,PASS
+Kelengkapan variabel kunci,is_tie tanpa NaN pada games_c,True,,PASS
+Struktur & penggabungan,NFL_dataset = satu baris per laga reguler,True,5104 vs 5104,PASS
+Struktur & penggabungan,NFL_team_season = satu baris per tim-musim (standings),True,638 vs 638,PASS
+Struktur & penggabungan,Tidak ada NaN pada kolom hasil penggabungan NFL_dataset,True,{},PASS
+Struktur & penggabungan,Tidak ada NaN pada att_mean NFL_team_season,True,,PASS
+Konsistensi variabel turunan,home_margin = pts_home - pts_away,True,,PASS
+Konsistensi variabel turunan,home_win konsisten dengan tanda home_margin,True,,PASS
+Konsistensi variabel turunan,Laga seri: margin 0 dan home_win kosong,True,10 laga seri,PASS
+Batasan domain,weekly_attendance > 0,True,,PASS
+Batasan domain,week reguler dalam 1-17,True,,PASS
+Batasan domain,wins dalam 0-16,True,,PASS
+Batasan domain,year dalam 2000-2019,True,,PASS

@@ -1,0 +1,15 @@
+pertanyaan,metrik,skenario,n,nilai,selisih
+Q3,r wins vs kehadiran,Baseline (semua laga),638,0.151,0.0
+Q3,r simple_rating vs kehadiran,Baseline (semua laga),638,0.167,0.0
+Q3,r wins vs kehadiran,Buang flag_att_ekstrem,638,0.088,-0.063
+Q3,r simple_rating vs kehadiran,Buang flag_att_ekstrem,638,0.108,-0.059
+Q3,r wins vs kehadiran,Winsorize 1-99%,638,0.154,0.004
+Q3,r simple_rating vs kehadiran,Winsorize 1-99%,638,0.171,0.004
+Q2,home win rate (%),Baseline (semua laga),5094,56.871,0.0
+Q2,adjusted_margin (poin),Baseline (semua laga),5094,2.359,0.0
+Q2,home win rate (%),Buang lokasi non-standar,5081,56.918,0.047
+Q2,adjusted_margin (poin),Buang lokasi non-standar,5081,2.357,-0.003
+Q1,koef_ofensif,Baseline (2000-2019),638,1.893,0.0
+Q1,koef_defensif,Baseline (2000-2019),638,1.56,0.0
+Q1,koef_ofensif,Hanya 2002-2019,576,1.893,-0.0
+Q1,koef_defensif,Hanya 2002-2019,576,1.523,-0.037

@@ -1,6 +1,6 @@
-# Laporan: NFL Data Wrangling (Task A-C)
+# Laporan: NFL Data Wrangling (Task A-E)
 
-Data: `attendance` (10.846 baris), `games` (5.324), `standings` (638), musim 2000-2019. Semua angka di bawah berasal dari keluaran notebook 01-03.
+Data: `attendance` (10.846 baris), `games` (5.324), `standings` (638), musim 2000-2019. Semua angka di bawah berasal dari keluaran notebook 01-04.
 
 ## 1. Pemahaman data (Task A, notebook 01)
 - Unit observasi: `attendance` = tim-minggu, `games` = laga, `standings` = tim-musim.
@@ -32,3 +32,19 @@ Angka berikut adalah korelasi dan uji sensitivitas dari notebook 03. Hasilnya be
 - `home_win` kosong pada 10 laga seri.
 - `NFL_team_season` hanya memuat kehadiran kandang; `att_mean` dihitung dari 8 laga kandang reguler tiap tim-musim.
 - Q1 dijawab pada level tim-musim. Pertanyaan tentang perubahan pengaruh selama 20 tahun belum dijawab; hanya ada skenario 2002 ke atas.
+
+## 6. Validasi dan reproduksibilitas (Task D, notebook 04)
+- **22 pemeriksaan otomatis** (`src/validation.py`) mencakup kolom wajib, tipe data, batas domain, keunikan kunci, kelengkapan variabel kunci, konsistensi variabel turunan, dan struktur hasil penggabungan: 22 PASS, 0 FAIL (`reports/validation_results.csv`).
+- **Sebelum vs sesudah** (`reports/quality_comparison.csv`): sel kosong `attendance` 638 menjadi 0 (kelengkapan 99,26% menjadi 100%) karena 638 baris minggu *bye* dibuang; `games` 5.314 menjadi 230 (94,75% menjadi 99,78%), sisanya struktural (220 laga playoff tanpa minggu dan 10 laga seri tanpa pemenang); `standings` tetap 100%. Tidak ada duplikat sebelum maupun sesudah.
+- **Reproduksibilitas:** notebook 04 menjalankan ulang pipeline dari `data/raw` dengan path relatif; dependensi tercatat di `requirements.txt`.
+
+## 7. Eksplorasi dan temuan (Task E, notebook 04)
+Seluruh hasil adalah asosiasi, bukan sebab-akibat.
+1. **Q1:** ofensif lebih berpengaruh: `r = 0,727` vs `0,644` untuk defensif; +1 SD ofensif menambah 1,893 kemenangan dan defensif 1,560. Ofensif unggul di keempat periode lima tahunan, dengan selisih menyempit dari 0,589 (2005-09) menjadi 0,154 (2015-19).
+2. **Q2:** tim kandang menang 56,87% laga reguler dengan keunggulan sekitar 2,36 poin setelah kekuatan tim dikontrol; tidak ada bukti perbedaan menurut tahun (p = 0,0786), hari (p = 0,2335), atau jam kick-off (p = 0,0928).
+3. **Q3:** `wins` (r = 0,151) dan `simple_rating` (r = 0,167) berhubungan positif tetapi lemah dengan kehadiran; tim yang lolos playoff rata-rata dihadiri 1.907 penonton lebih banyak. Identitas tim menjelaskan 60,4% variasi kehadiran.
+- **Dampak preprocessing:** Q3 paling sensitif; membuang 658 laga `flag_att_ekstrem` menurunkan r `wins`-kehadiran dari 0,151 menjadi 0,088 karena yang dibuang terutama laga tim lemah, sehingga laga tersebut hanya ditandai. Q2 (56,87% menjadi 56,92%) dan Q1 (era 2002-2019) stabil.
+- **Keterbatasan:** hanya musim reguler, tanpa kapasitas stadion/harga tiket/ukuran pasar, analisis deskriptif (asosiasi), 10 laga seri dikeluarkan dari win rate, dan 13 laga di luar AS berstatus kandang nominal.
+
+## 8. Publikasi
+Notebook 01-04 dipublikasikan di Kaggle (akun `raynaldyu`); tautannya dirangkum di `notebooks/05_kaggle_publication.ipynb` dan README.

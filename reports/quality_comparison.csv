@@ -1,0 +1,16 @@
+tabel,indikator,sebelum,sesudah
+attendance,baris,10846.0,10208.0
+attendance,kolom,8.0,8.0
+attendance,sel_kosong,638.0,0.0
+attendance,kelengkapan_%,99.26,100.0
+attendance,baris_duplikat,0.0,0.0
+games,baris,5324.0,5324.0
+games,kolom,19.0,20.0
+games,sel_kosong,5314.0,230.0
+games,kelengkapan_%,94.75,99.78
+games,baris_duplikat,0.0,0.0
+standings,baris,638.0,638.0
+standings,kolom,15.0,15.0
+standings,sel_kosong,0.0,0.0
+standings,kelengkapan_%,100.0,100.0
+standings,baris_duplikat,0.0,0.0

@@ -1,0 +1,9 @@
+sumber,,n,rata-rata,std,min,median,max
+NFL_team_season (tim-musim),wins,638.0,7.98,3.08,0.0,8.0,16.0
+NFL_team_season (tim-musim),simple_rating,638.0,0.0,6.2,-17.4,0.0,20.1
+NFL_team_season (tim-musim),offensive_ranking,638.0,-0.0,4.34,-11.7,0.0,15.9
+NFL_team_season (tim-musim),defensive_ranking,638.0,-0.0,3.57,-9.8,0.1,9.8
+NFL_team_season (tim-musim),att_mean,638.0,67556.88,8353.0,25335.88,67898.12,92721.88
+NFL_dataset (laga kandang),home_margin,5104.0,2.36,14.75,-49.0,3.0,59.0
+NFL_dataset (laga kandang),rating_diff,5104.0,0.0,8.69,-28.5,0.1,28.5
+NFL_dataset (laga kandang),weekly_attendance,5104.0,67556.88,9022.46,23127.0,68334.0,105121.0
